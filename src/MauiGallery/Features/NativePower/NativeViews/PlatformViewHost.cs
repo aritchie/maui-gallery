@@ -9,6 +9,8 @@ using PlatformView = Microsoft.UI.Xaml.FrameworkElement;
 using PlatformView = Microsoft.Maui.Platform.Web.WebElement;
 #elif MACOS
 using PlatformView = AppKit.NSView;
+#elif LINUX
+using PlatformView = Gtk.Widget;
 #endif
 
 namespace MauiGallery.Features.NativePower;
@@ -32,6 +34,9 @@ public sealed class PlatformViewHost : View
 public sealed class PlatformViewHostHandler() : Microsoft.Maui.Platform.Web.Handlers.WebElementHandler<PlatformViewHost, PlatformView>(Microsoft.Maui.Platform.Web.Handlers.WebElementHandler.ViewMapper)
 #elif MACOS
 public sealed class PlatformViewHostHandler() : Microsoft.Maui.Platforms.MacOS.Handlers.MacOSViewHandler<PlatformViewHost, PlatformView>(ViewMapper)
+// On Linux, GtkViewHandler is the GTK4 backend's base handler, which places the widget in the MAUI layout.
+#elif LINUX
+public sealed class PlatformViewHostHandler() : Microsoft.Maui.Platforms.Linux.Gtk4.Handlers.GtkViewHandler<PlatformViewHost, PlatformView>(ViewMapper)
 #else
 public sealed class PlatformViewHostHandler() : ViewHandler<PlatformViewHost, PlatformView>(ViewMapper)
 #endif

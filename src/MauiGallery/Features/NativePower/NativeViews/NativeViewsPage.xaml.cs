@@ -90,6 +90,16 @@ public sealed partial class NativeViewsPage : SamplePage
             return well;
         };
         PlatformOnlySample.Release = view => ((AppKit.NSColorWell)view).Activated -= OnColorWellChanged;
+#elif LINUX
+        PlatformOnlyCaption.Text = "Highlight color";
+        PlatformOnlySample.Create = _ =>
+        {
+            var button = Gtk.ColorDialogButton.New(Gtk.ColorDialog.New());
+            button.SetRgba(new Gdk.RGBA { Red = 1f, Green = 0.176f, Blue = 0.333f, Alpha = 1f });
+            button.OnNotify += OnColorButtonNotify;
+            return button;
+        };
+        PlatformOnlySample.Release = view => view.OnNotify -= OnColorButtonNotify;
 #endif
     }
 
@@ -116,6 +126,15 @@ public sealed partial class NativeViewsPage : SamplePage
         if (sender is AppKit.NSColorWell { Color: { } color })
         {
             PlatformOnlyExample.Output = $"NSColorWell.Color: {Microsoft.Maui.Graphics.Platform.NSColorExtensions.AsColor(color).ToArgbHex()}";
+        }
+    }
+#elif LINUX
+    private void OnColorButtonNotify(GObject.Object sender, GObject.Object.NotifySignalArgs e)
+    {
+        if (sender is Gtk.ColorDialogButton button && e.Pspec.GetName() == "rgba")
+        {
+            var rgba = button.GetRgba();
+            PlatformOnlyExample.Output = $"ColorDialogButton.Rgba: {new Color(rgba.Red, rgba.Green, rgba.Blue).ToArgbHex()}";
         }
     }
 #endif

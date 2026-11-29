@@ -27,6 +27,7 @@
 
   <PropertyGroup>
     <MauiMacOSVersion Condition="'$(MauiMacOSVersion)' == ''">0.1.0-preview.16.26575.3</MauiMacOSVersion>
+    <MauiLinuxGtk4Version Condition="'$(MauiLinuxGtk4Version)' == ''">0.1.0-preview.16.26575.3</MauiLinuxGtk4Version>
   </PropertyGroup>
 
   <ItemGroup Label="macOS">
@@ -34,6 +35,15 @@
     <PackageVersion Include="Microsoft.Maui.Platforms.MacOS" Version="$(MauiMacOSVersion)" />
     <PackageVersion Include="Microsoft.Maui.Platforms.MacOS.Essentials" Version="$(MauiMacOSVersion)" />
     <PackageVersion Include="Microsoft.Maui.Platforms.MacOS.BlazorWebView" Version="$(MauiMacOSVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Label="Linux">
+    <!-- The Linux (GTK4) head, src/MauiGallery.Linux: https://github.com/dotnet/maui-labs/tree/main/platforms/Linux.Gtk4 -->
+    <PackageVersion Include="Microsoft.Maui.Platforms.Linux.Gtk4" Version="$(MauiLinuxGtk4Version)" />
+    <PackageVersion Include="Microsoft.Maui.Platforms.Linux.Gtk4.Essentials" Version="$(MauiLinuxGtk4Version)" />
+    <PackageVersion Include="Microsoft.Maui.Platforms.Linux.Gtk4.BlazorWebView" Version="$(MauiLinuxGtk4Version)" />
+    <PackageVersion Include="Microsoft.Maui.DevFlow.Agent.Gtk" Version="$(MauiLinuxGtk4Version)" />
+    <PackageVersion Include="Microsoft.Maui.DevFlow.Blazor.Gtk" Version="$(MauiLinuxGtk4Version)" />
   </ItemGroup>
 
   <ItemGroup Label="Debug-only tooling">
