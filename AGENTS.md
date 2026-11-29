@@ -20,6 +20,7 @@ so code quality and visual polish both matter.
 | `src/MauiGallery/Features/Samples` | `SamplePage` base class, page header and related items. |
 | `src/MauiGallery/Features/Controls/...` | One folder per sample page, with a `Snippets` folder for its code. |
 | `src/MauiGallery.Web` | The browser head (WebAssembly, [Platform.Maui.Web](https://github.com/shinyorg/mauiplatforms)). Links the app's XAML and C#; `Platforms/Web` holds its platform code. Published to GitHub Pages by `.github/workflows/web.yml`. |
+| `src/MauiGallery.MacOS` | The native macOS head (AppKit, the [.NET MAUI macOS backend](https://github.com/dotnet/maui-labs/tree/main/platforms/MacOS) from maui-labs). Links the app's XAML and C# like the web head; `Platforms/MacOS` holds its startup, platform notes and platform code, and shared files use `#if MACOS` (AppKit types) next to `MACCATALYST` (UIKit). Built by `.github/workflows/macos.yml`. |
 | `src/MauiGallery.Core` | Platform-agnostic logic (catalog model, search, snippet templates, syntax highlighting). No MAUI dependency. |
 | `tests/MauiGallery.Core.Tests` | xUnit v3 tests for `MauiGallery.Core` (Microsoft.Testing.Platform). |
 | `.github/skills` | Agent skills from [dotnet/maui-labs](https://github.com/dotnet/maui-labs) (installed with `maui ai init`) and the repo's own `add-gallery-sample`. |
@@ -31,6 +32,7 @@ so code quality and visual polish both matter.
 ```bash
 dotnet test tests/MauiGallery.Core.Tests                     # fast unit tests, run first
 dotnet build src/MauiGallery -f net11.0-maccatalyst            # or net11.0-ios / net11.0-android
+dotnet build src/MauiGallery.MacOS -f net11.0-macos            # native macOS (AppKit) head; macos workload
 ```
 
 Warnings are errors (analyzers, code style, XAML compilation and trimming). Fix the cause; do not suppress
@@ -47,8 +49,11 @@ dotnet build src/MauiGallery -f net11.0-ios -t:Build\;Run -p:_DeviceName=:v2:udi
 dotnet build src/MauiGallery -f net11.0-android -t:Run -p:AdbTarget="-s <serial>"
 adb -s <serial> reverse tcp:19223 tcp:19223      # broker
 adb -s <serial> forward tcp:<port> tcp:<port>    # agent port from `maui devflow list`
+# macOS (AppKit): build, then open the bundle; the app runs on its own
+dotnet build src/MauiGallery.MacOS -f net11.0-macos
+open "src/MauiGallery.MacOS/bin/Debug/net11.0-macos/osx-arm64/MAUI Gallery.app"
 
-maui devflow wait --wait-platform <iOS|Android|MacCatalyst|WinUI>
+maui devflow wait --wait-platform <iOS|Android|MacCatalyst|macOS|WinUI>
 ```
 
 Windows builds only on Windows. Without a Windows machine, push to `jfversluis-maui-gallery-build-windows` (or run

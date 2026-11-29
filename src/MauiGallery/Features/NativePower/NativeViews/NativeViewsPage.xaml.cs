@@ -79,6 +79,17 @@ public sealed partial class NativeViewsPage : SamplePage
             return picker;
         };
         PlatformOnlySample.Release = _ => _colorInputSubscription?.Dispose();
+#elif MACOS
+        PlatformOnlyCaption.Text = "Highlight color";
+        PlatformOnlySample.WidthRequest = 44;
+        PlatformOnlySample.HeightRequest = 28;
+        PlatformOnlySample.Create = _ =>
+        {
+            var well = new AppKit.NSColorWell { Color = AppKit.NSColor.SystemPink, SupportsAlpha = false };
+            well.Activated += OnColorWellChanged;
+            return well;
+        };
+        PlatformOnlySample.Release = view => ((AppKit.NSColorWell)view).Activated -= OnColorWellChanged;
 #endif
     }
 
@@ -99,5 +110,13 @@ public sealed partial class NativeViewsPage : SamplePage
 #elif WEB
     // The color input's "input" event subscription, released with the view.
     private IDisposable? _colorInputSubscription;
+#elif MACOS
+    private void OnColorWellChanged(object? sender, EventArgs e)
+    {
+        if (sender is AppKit.NSColorWell { Color: { } color })
+        {
+            PlatformOnlyExample.Output = $"NSColorWell.Color: {Microsoft.Maui.Graphics.Platform.NSColorExtensions.AsColor(color).ToArgbHex()}";
+        }
+    }
 #endif
 }
