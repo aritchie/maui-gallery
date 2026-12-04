@@ -87,6 +87,13 @@ both together.
 >
 > .NET MAUI and .NET are trademarks of Microsoft.
 
+**What's new in 1.1**
+
+> Better support for foldables like the iPhone Duo: pages stay clear of the side tab bar, and an open foldable or a
+> tablet in portrait keeps its tabs. Badges, chips and buttons now line up across the app. The SwipeView sample no
+> longer crashes when you delete a row and is easier to swipe open, and an unexpected error in a sample no longer closes
+> the app.
+
 **What's new in 1.0**
 
 > The first release of the .NET MAUI Gallery: over 100 interactive samples of .NET MAUI controls, layouts, graphics,
@@ -103,10 +110,10 @@ both together.
 Use the App Store description above, with these changes:
 
 - In the last paragraph of "What's inside", replace "On iPad and Mac the gallery uses a sidebar and multiple windows;
-  on iPhone it fits in one hand." with "On tablets and foldables the gallery uses a sidebar; on phones it fits in one
-  hand."
+  on iPhone it fits in one hand." with "On a tablet in landscape the gallery docks a sidebar; on phones, foldables
+  and portrait tablets it keeps its tabs."
 
-**Release notes for 1.0**: the "What's new in 1.0" text above. The Release workflow uploads them from
+**Release notes**: the latest "What's new" text above. The Release workflow uploads them from
 [`eng/release/whatsnew/whatsnew-en-US`](../eng/release/whatsnew/whatsnew-en-US) (500 characters max), so update that
 file with each version.
 
