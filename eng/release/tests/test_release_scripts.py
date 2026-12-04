@@ -44,7 +44,15 @@ if args[0] == "api":
             release["assets"] = [asset for asset in release["assets"] if asset["id"] != asset_id]
         save()
     elif path.endswith("/releases?per_page=100"):
-        print(json.dumps(state["releases"]))
+        # FAKE_GH_LIST_LAG: how many list calls miss a newly created release, like GitHub's eventual consistency.
+        visible = []
+        for release in state["releases"]:
+            if release.get("hidden_lists", 0) > 0:
+                release["hidden_lists"] -= 1
+            else:
+                visible.append(release)
+        save()
+        print(json.dumps(visible))
     else:
         raise SystemExit(f"unexpected gh api path: {path}")
 elif args[:2] == ["release", "create"]:
@@ -53,6 +61,7 @@ elif args[:2] == ["release", "create"]:
         "tag_name": args[2],
         "draft": True,
         "assets": [],
+        "hidden_lists": int(os.environ.get("FAKE_GH_LIST_LAG", "0")),
     })
     save()
 elif args[:2] == ["release", "upload"]:
@@ -212,6 +221,28 @@ class ReleaseScriptTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("refusing to mutate published assets", result.stdout)
         self.assertEqual(self.state.read_text(), before)
+
+    def test_publish_waits_for_a_new_draft_to_appear(self):
+        self.run_release_script()
+        fake_bin = self.temp_path / "bin"
+        fake_bin.mkdir()
+        fake_gh = fake_bin / "gh"
+        fake_gh.write_text(FAKE_GH)
+        fake_gh.chmod(0o755)
+        publish_env = {
+            "PATH": f"{fake_bin}:{os.environ['PATH']}",
+            "GITHUB_REF_TYPE": "tag",
+            "GITHUB_REF_NAME": "v1.2.3",
+            "GH_TOKEN": "test-token",
+            "FAKE_GH_LIST_LAG": "2",
+            "RELEASE_LOOKUP_DELAY": "0",
+        }
+
+        self.run_release_script("--publish", publish_env)
+        releases = json.loads(self.state.read_text())["releases"]
+        self.assertEqual(len(releases), 1)
+        self.assertFalse(releases[0]["draft"])
+        self.assertEqual(len(releases[0]["assets"]), 7)
 
 
 class ReleaseHelperTests(unittest.TestCase):
