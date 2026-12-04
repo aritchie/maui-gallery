@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using MauiGallery.Services;
 
 namespace MauiGallery.Features.Samples;
@@ -26,6 +27,19 @@ public class SamplePage : ContentPage
     }
 
     protected SamplePageViewModel ViewModel { get; }
+
+    protected override void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+    {
+        base.OnPropertyChanged(propertyName);
+
+        // Content inset by the safe area on every edge, still scrolling behind the bars (see the PageScroll style).
+        // Compares the value rather than IsSet: reading SafeAreaEdges creates its default value, after which IsSet is
+        // true even though nothing configured it.
+        if (propertyName == nameof(Content) && Content is ScrollView scrollView && scrollView.SafeAreaEdges == SafeAreaEdges.Default)
+        {
+            scrollView.SafeAreaEdges = new SafeAreaEdges(SafeAreaRegions.Container);
+        }
+    }
 
     protected override void OnParentSet()
     {
