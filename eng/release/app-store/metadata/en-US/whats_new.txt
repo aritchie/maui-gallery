@@ -1,0 +1,1 @@
+Better support for foldables like the iPhone Duo: pages stay clear of the side tab bar, and an open foldable or a tablet in portrait keeps its tabs. Badges, chips and buttons now line up across the app. The SwipeView sample no longer crashes when you delete a row and is easier to swipe open, and an unexpected error in a sample no longer closes the app.

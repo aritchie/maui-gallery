@@ -1,1 +1,1 @@
-The first release of the .NET MAUI Gallery: over 100 interactive samples of .NET MAUI controls, layouts, graphics, navigation and device APIs, each with live options and copyable XAML and C#.
+Better support for foldables like the iPhone Duo: pages stay clear of the side tab bar, and an open foldable or a tablet in portrait keeps its tabs. Badges, chips and buttons now line up across the app. The SwipeView sample no longer crashes when you delete a row and is easier to swipe open, and an unexpected error in a sample no longer closes the app.
