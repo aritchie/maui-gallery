@@ -163,7 +163,10 @@ jobs:
         with:
           distribution: microsoft
           java-version: '21'
-      - run: dotnet workload install maui-android
+      # Publishing restores every target framework with _IsPublishing set, which turns on WebAssembly AOT for the
+      # browser target and so needs wasm-tools. The iOS and Windows publishes pass a RuntimeIdentifier, which leaves the
+      # browser target out (MauiGallery.csproj).
+      - run: dotnet workload install maui-android wasm-tools
 
       - name: Install the upload keystore
         if: env.HAS_KEYSTORE == 'true'
@@ -305,7 +308,10 @@ jobs:
           global-json-file: global.json
       - name: Select Xcode
         run: sudo xcode-select --switch /Applications/Xcode_${{ env.XCODE_VERSION }}.app
-      - run: dotnet workload install maui
+      # Publishing restores every target framework with _IsPublishing set, which turns on WebAssembly AOT for the
+      # browser target and so needs wasm-tools. The iOS and Windows publishes pass a RuntimeIdentifier, which leaves the
+      # browser target out (MauiGallery.csproj).
+      - run: dotnet workload install maui wasm-tools
 
       - name: Install the certificates and provisioning profile
         id: signing

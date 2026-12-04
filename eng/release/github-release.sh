@@ -131,7 +131,12 @@ verify_assets() {
 release="$(get_release)"
 if [[ -z "$release" ]]; then
   gh release create "$tag" --draft --verify-tag --title "$tag" --notes-file "$notes_file"
-  release="$(get_release)"
+  # The releases list can lag behind the create call, so a new draft may not show up right away.
+  for _ in $(seq 1 10); do
+    release="$(get_release)"
+    [[ -n "$release" ]] && break
+    sleep "${RELEASE_LOOKUP_DELAY:-3}"
+  done
   if [[ -z "$release" ]]; then
     echo "::error::Could not find the newly-created draft release for $tag."
     exit 1
