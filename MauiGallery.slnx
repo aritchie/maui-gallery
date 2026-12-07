@@ -4,6 +4,9 @@
     <Project Path="src/MauiGallery.Core/MauiGallery.Core.csproj" />
     <Project Path="src/MauiGallery.Linux/MauiGallery.Linux.csproj" />
     <Project Path="src/MauiGallery.MacOS/MauiGallery.MacOS.csproj" />
+    <Project Path="src/MauiGallery.Skia/MauiGallery.Skia.csproj" />
+    <Project Path="src/MauiGallery.Skia.MacOS/MauiGallery.Skia.MacOS.csproj" />
+    <Project Path="src/MauiGallery.Skia.Web/MauiGallery.Skia.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MauiGallery.Core.Tests/MauiGallery.Core.Tests.csproj" />

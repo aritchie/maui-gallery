@@ -1,0 +1,69 @@
+name: Skia (web and macOS)
+
+# Builds the Skia-drawn versions of the gallery (src/MauiGallery.Skia.Web and src/MauiGallery.Skia.MacOS, on the
+# community Platform.Maui.Skia backend: https://shinylib.net/mauiplatforms/skia/). This workflow only builds.
+# Skip documentation and agent-only changes, but always build when app resources change.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - '!.github/assets/**'
+      - '!.github/skills/**'
+      - '!.maui/ai-assets.json'
+      - 'src/**/Resources/**'
+      - 'src/**/wwwroot/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - '!.github/assets/**'
+      - '!.github/skills/**'
+      - '!.maui/ai-assets.json'
+      - 'src/**/Resources/**'
+      - 'src/**/wwwroot/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skia-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  XCODE_VERSION: '27.2'
+
+jobs:
+  web:
+    name: Build (web)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      # Skia's native code links into dotnet.native.wasm, which needs the wasm-tools workload.
+      - run: dotnet workload install wasm-tools
+      - run: dotnet publish src/MauiGallery.Skia.Web --configuration Release --output publish-skia
+
+  macos:
+    name: Build (macOS)
+    # .NET 11 for macOS requires Xcode 27.2, available on the xcode-27 image.
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Select Xcode
+        run: sudo xcode-select --switch /Applications/Xcode_${{ env.XCODE_VERSION }}.app
+      - run: dotnet workload install maui macos
+      - run: dotnet build src/MauiGallery.Skia.MacOS -f net11.0-macos --configuration Release

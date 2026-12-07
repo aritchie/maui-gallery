@@ -58,6 +58,7 @@ versions run the same pages [in a web browser, on Linux and on native macOS](#pr
 | Web browsers (preview) | Current Chrome, Edge, Firefox and Safari |
 | Linux (preview) | GTK 4.14 or later; WebKitGTK 6.0 for WebView and BlazorWebView |
 | macOS, native AppKit (preview) | macOS 14 Sonoma |
+| Skia-drawn: web browsers and macOS (preview) | Chrome or Edge with WebGPU (WebGL2 elsewhere); macOS 14 Sonoma |
 
 ### Preview platforms
 
@@ -82,6 +83,12 @@ pages that work differently on one of them say what's missing and why.
   `<Switch />` is an `NSSwitch` and menus are real `NSMenu`s, where the Mac Catalyst version uses the iPad's UIKit
   controls. The backend is in preview: pages that it doesn't fully support say what's missing, and the HybridWebView
   and Map pages explain why they can't run there yet.
+- **Skia-drawn, web and macOS** (`src/MauiGallery.Skia.Web`, `src/MauiGallery.Skia.MacOS`): the pages run on the
+  community [Platform.Maui.Skia](https://shinylib.net/mauiplatforms/skia/) backend, which draws the whole UI itself
+  instead of using native controls: each window is one GPU surface (WebGPU in the browser, falling back to WebGL2, and
+  Metal on macOS), so a `<Switch />` looks the same everywhere. Both heads reference `src/MauiGallery.Skia`, which
+  links the shared pages and holds the few platform-specific pieces (native views, the native calendar). BlazorWebView
+  has no Skia handler yet, so that page explains it.
 
 ## Build and run from source
 
@@ -120,9 +127,18 @@ Linux, run it with `sudo`.
 | Web browser (preview) | macOS, Windows or Linux | `dotnet run --project src/MauiGallery -f net11.0-browser --launch-profile Browser` |
 | Linux, GTK4 (preview) | Linux (builds anywhere) | `dotnet run --project src/MauiGallery.Linux` |
 | macOS, native AppKit (preview) | macOS | `dotnet run --project src/MauiGallery.MacOS` |
+| macOS, Skia-drawn (preview) | macOS | `dotnet run --project src/MauiGallery.Skia.MacOS` |
+| Web browser, Skia-drawn (preview) | macOS, Windows or Linux | see below |
 
 Before running the native AppKit version, also run `dotnet workload restore src/MauiGallery.MacOS` to install its
 `macos` workload. Use `sudo` if .NET is installed system-wide, as in step 2.
+
+The Skia-drawn web version needs the `wasm-tools` workload. Publish it and serve the folder with any static file server:
+
+```bash
+dotnet publish src/MauiGallery.Skia.Web -c Release -o publish-skia
+cd publish-skia/wwwroot && python3 -m http.server 8080
+```
 
 If more than one simulator, emulator or device is available, `dotnet run` asks which one to use. Add `--list-devices`
 to see them, or `--device <id>` to pick one. Running on a physical iPhone or iPad also needs an Apple developer account

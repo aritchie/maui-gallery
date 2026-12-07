@@ -49,6 +49,23 @@
     <PackageVersion Include="Microsoft.Maui.Platforms.MacOS.BlazorWebView" Version="$(MauiMacOSVersion)" />
   </ItemGroup>
 
+  <PropertyGroup>
+    <MauiSkiaVersion Condition="'$(MauiSkiaVersion)' == ''">0.1.0-beta.1</MauiSkiaVersion>
+  </PropertyGroup>
+
+  <ItemGroup Label="Skia">
+    <!--
+      The Skia-drawn heads, src/MauiGallery.Skia.Web (browser, WebGPU) and src/MauiGallery.Skia.MacOS (AppKit, Metal):
+      https://shinylib.net/mauiplatforms/skia/ (source: https://github.com/shinyorg/mauiplatforms).
+    -->
+    <PackageVersion Include="Platform.Maui.Skia" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.Maps" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.Web" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.Web.Essentials" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.MacOS" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.MacOS.Essentials" Version="$(MauiSkiaVersion)" />
+  </ItemGroup>
+
   <ItemGroup Label="Debug-only tooling">
     <PackageVersion Include="Microsoft.Maui.DevFlow.Agent" Version="0.1.0-preview.9.26258.5" />
     <PackageVersion Include="Microsoft.Maui.DevFlow.Blazor" Version="0.1.0-preview.9.26258.5" />
