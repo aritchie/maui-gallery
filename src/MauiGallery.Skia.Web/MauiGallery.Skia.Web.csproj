@@ -25,8 +25,9 @@
     <!-- Keep full exception messages in trimmed builds. -->
     <UseSystemResourceKeys>false</UseSystemResourceKeys>
     <!--
-      Interpreted, not AOT-compiled: .NET 11's Mono AOT compiler crashes on SkiaSharp 4.159's SkiaSharp.dll (an assertion
-      in mono-aot-cross). Drawing runs in native Skia either way.
+      Interpreted, not AOT-compiled: .NET 11's Mono AOT compiler crashes on SkiaSharp.dll and HarfBuzzSharp.dll. The next
+      Platform.Maui.Skia.Web release keeps both interpreted under AOT; switch this on with it. Drawing runs in native
+      Skia either way.
     -->
     <RunAOTCompilation>false</RunAOTCompilation>
     <!--
