@@ -25,11 +25,10 @@
     <!-- Keep full exception messages in trimmed builds. -->
     <UseSystemResourceKeys>false</UseSystemResourceKeys>
     <!--
-      Interpreted, not AOT-compiled: .NET 11's Mono AOT compiler crashes on SkiaSharp.dll and HarfBuzzSharp.dll. The next
-      Platform.Maui.Skia.Web release keeps both interpreted under AOT; switch this on with it. Drawing runs in native
-      Skia either way.
+      AOT-compiled on publish. Platform.Maui.Skia.Web keeps SkiaSharp.dll and HarfBuzzSharp.dll interpreted (.NET 11's
+      Mono AOT compiler crashes on them) and AOT-compiles everything else.
     -->
-    <RunAOTCompilation>false</RunAOTCompilation>
+    <RunAOTCompilation>true</RunAOTCompilation>
     <!--
       IL2026: with no target platform at compile time, the XAML source generator emits the runtime OnPlatformExtension
       and OnIdiomExtension (src/MauiGallery.Skia), and the app's pages use compiled bindings that the trimmer can't see.
