@@ -50,7 +50,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <MauiSkiaVersion Condition="'$(MauiSkiaVersion)' == ''">0.2.0-beta</MauiSkiaVersion>
+    <MauiSkiaVersion Condition="'$(MauiSkiaVersion)' == ''">0.2.1-beta</MauiSkiaVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Skia">
