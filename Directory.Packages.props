@@ -66,6 +66,23 @@
     <PackageVersion Include="Platform.Maui.Skia.MacOS.Essentials" Version="$(MauiSkiaVersion)" />
   </ItemGroup>
 
+  <PropertyGroup>
+    <MauiImpellerVersion Condition="'$(MauiImpellerVersion)' == ''">0.1.0-beta</MauiImpellerVersion>
+  </PropertyGroup>
+
+  <ItemGroup Label="Impeller">
+    <!--
+      The Impeller-drawn heads, src/MauiGallery.Impeller.Web (browser, WebGL2) and src/MauiGallery.Impeller.MacOS (AppKit, Metal):
+      Flutter's Impeller renderer draws the whole UI, https://github.com/shinyorg/mauiplatforms/tree/main/docs/impeller.
+      Each host package brings Impeller itself (Platform.Maui.Impeller.Native.*).
+    -->
+    <PackageVersion Include="Platform.Maui.Impeller" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.Web" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.Web.Essentials" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.MacOS" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.MacOS.Essentials" Version="$(MauiImpellerVersion)" />
+  </ItemGroup>
+
   <ItemGroup Label="Debug-only tooling">
     <PackageVersion Include="Microsoft.Maui.DevFlow.Agent" Version="0.1.0-preview.9.26258.5" />
     <PackageVersion Include="Microsoft.Maui.DevFlow.Blazor" Version="0.1.0-preview.9.26258.5" />

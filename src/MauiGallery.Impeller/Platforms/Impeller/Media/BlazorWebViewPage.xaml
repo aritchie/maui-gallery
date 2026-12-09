@@ -1,0 +1,22 @@
+<SamplePage x:Class="MauiGallery.Features.Media.BlazorWebViewPage"
+            x:DataType="SamplePageViewModel">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}">
+            <ControlPageHeader />
+
+            <!-- Gallery chrome, not a sample: the Impeller backend has no web views. -->
+            <Border Style="{StaticResource Card}" Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Not available on the Impeller backend" Style="{StaticResource TextBodyStrong}" />
+                    <Label Style="{StaticResource TextBodySecondary}"
+                           Text="BlazorWebView hosts Razor components in a web view. The Impeller backend has no web views (WebView and HybridWebView show a placeholder), so it has no BlazorWebView either. Install the gallery on iOS, Android, Mac or Windows to try this sample." />
+                    <Button Text="BlazorWebView documentation"
+                            Style="{StaticResource LinkButton}"
+                            HorizontalOptions="Start"
+                            Clicked="OnDocsClicked"
+                            AutomationId="blazor-web-docs" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</SamplePage>
