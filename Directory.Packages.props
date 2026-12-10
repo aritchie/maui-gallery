@@ -67,7 +67,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <MauiImpellerVersion Condition="'$(MauiImpellerVersion)' == ''">0.1.1-beta</MauiImpellerVersion>
+    <MauiImpellerVersion Condition="'$(MauiImpellerVersion)' == ''">0.1.2-beta</MauiImpellerVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Impeller">
