@@ -7,13 +7,14 @@ using MauiGallery.Features.NativePower;
 using MauiGallery.Features.PlatformApis;
 using MauiGallery.Services;
 using Microsoft.Maui.Foldable;
+using Microsoft.Maui.Platform.Impeller.Maps;
 
 namespace MauiGallery;
 
 /// <summary>
 /// The Impeller heads' startup: the app's MauiProgram, minus the host. Each head calls its backend's
 /// <c>UseMauiAppImpeller...</c> (instead of <c>UseMauiApp</c>) and its Essentials, then <see cref="ConfigureGallery"/>.
-/// The same as src/MauiGallery.Skia's, without the Map (the Impeller backend has no Map handler).
+/// The same as src/MauiGallery.Skia's.
 /// </summary>
 public static class MauiProgram
 {
@@ -28,6 +29,8 @@ public static class MauiProgram
     {
         PageLoadTrace.BeginStartup();
         builder
+            // The Map, drawn by Impeller from OpenStreetMap tiles: no key needed.
+            .UseMauiMapsImpeller()
             .UseFluentIcons()
             .UseFoldable()
             .ConfigureFonts(fonts =>

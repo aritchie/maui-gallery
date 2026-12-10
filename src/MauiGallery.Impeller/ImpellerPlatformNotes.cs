@@ -17,19 +17,9 @@ public sealed class ImpellerPlatformNotes(
 
     private static readonly Dictionary<string, PlatformNote> SharedNotes = new(StringComparer.Ordinal)
     {
-        ["web-view"] = new(
-            "No web views on Impeller",
-            $"{Backend} has no web views: each WebView shows the backend's placeholder instead of the page."),
-        ["hybrid-web-view"] = new(
-            "No web views on Impeller",
-            $"{Backend} has no web views: the HybridWebView shows the backend's placeholder, so the JavaScript calls have "
-            + "nothing to talk to."),
         ["blazor-web-view"] = new(
-            "No web views on Impeller",
-            $"{Backend} has no web views, so it has no BlazorWebView either."),
-        ["map"] = new(
-            "No Map on Impeller yet",
-            $"{Backend} has no Map handler yet, so the maps don't draw."),
+            "No BlazorWebView yet",
+            $"{Backend} places WebView and HybridWebView over the drawn window, but has no BlazorWebView handler yet."),
         ["permissions"] = new(
             "Permission checks aren't implemented",
             $"{PlatformNeutral} doesn't implement Permissions.CheckStatusAsync or RequestAsync, so every status reads Unknown "

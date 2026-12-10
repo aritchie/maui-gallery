@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <MauiWebVersion Condition="'$(MauiWebVersion)' == ''">0.8.0-beta3</MauiWebVersion>
+    <MauiWebVersion Condition="'$(MauiWebVersion)' == ''">0.8.1-beta</MauiWebVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Web">
@@ -84,6 +84,7 @@
       Each host package brings Impeller itself (Platform.Maui.Impeller.Native.*).
     -->
     <PackageVersion Include="Platform.Maui.Impeller" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.Maps" Version="$(MauiImpellerVersion)" />
     <PackageVersion Include="Platform.Maui.Impeller.Web" Version="$(MauiImpellerVersion)" />
     <PackageVersion Include="Platform.Maui.Impeller.Web.Essentials" Version="$(MauiImpellerVersion)" />
     <PackageVersion Include="Platform.Maui.Impeller.MacOS" Version="$(MauiImpellerVersion)" />

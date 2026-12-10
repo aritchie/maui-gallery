@@ -2,7 +2,7 @@ using MauiGallery.Features.Samples;
 
 namespace MauiGallery.Features.Media;
 
-/// <summary>The Impeller heads' BlazorWebView page: the backend has no web views, so it explains that.</summary>
+/// <summary>The Impeller heads' BlazorWebView page: the backend has no BlazorWebView handler yet, so it explains that.</summary>
 public sealed partial class BlazorWebViewPage : SamplePage
 {
     public BlazorWebViewPage(SamplePageServices services)
