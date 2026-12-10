@@ -96,8 +96,9 @@ pages that work differently on one of them say what's missing and why.
 - **Impeller-drawn, web and macOS** (`src/MauiGallery.Impeller.Web`, `src/MauiGallery.Impeller.MacOS`): the same pages
   drawn by Flutter's Impeller renderer through the community
   [Platform.Maui.Impeller](https://github.com/shinyorg/mauiplatforms/tree/main/docs/impeller) backend (WebGL2 in the
-  browser, Metal on macOS), set up like the Skia heads around `src/MauiGallery.Impeller`. The backend has no web views
-  and no Map yet: WebView and HybridWebView show its placeholder, and those pages say so.
+  browser, Metal on macOS), set up like the Skia heads around `src/MauiGallery.Impeller`. WebView and HybridWebView work
+  (an iframe over the canvas in the browser) and the Map is drawn from OpenStreetMap tiles; BlazorWebView has no
+  Impeller handler yet, so that page explains it.
 
 ## Build and run from source
 

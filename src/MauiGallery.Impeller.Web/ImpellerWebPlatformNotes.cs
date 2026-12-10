@@ -23,6 +23,10 @@ internal static class ImpellerWebPlatformNotes
         ["flashlight"] = new(
             "No flashlight in the browser",
             "Browsers can't turn on a device's torch outside a camera stream, so IsSupportedAsync returns false."),
+        ["web-view"] = new(
+            "Other sites are limited in the browser",
+            "WebView is an <iframe> placed over the canvas. Pages from this site work fully, but for other sites the browser "
+            + "hides their address and history, and some sites refuse to be shown in a frame."),
         ["multi-window"] = new(
             "Windows float inside the page",
             "The browser version runs in one tab, so windows opened with Application.OpenWindow are drawn as framed panels "

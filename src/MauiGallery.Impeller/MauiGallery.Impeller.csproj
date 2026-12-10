@@ -9,7 +9,7 @@
     Set up like src/MauiGallery.Skia: this library links the app's XAML and C# from ../MauiGallery and both Impeller
     heads reference it. It targets plain net11.0, like the backend's core.
 
-    Left out and replaced in Platforms/Impeller: the BlazorWebView sample (the Impeller backend has no web views), and
+    Left out and replaced in Platforms/Impeller: the BlazorWebView sample (no BlazorWebView handler on this backend yet), and
     the code that each platform implements for itself (the native views samples' handlers and the OS info).
   -->
 
@@ -65,8 +65,9 @@
     <PackageReference Include="Microsoft.Maui.Controls.Foldable" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="IconFont.Maui.FluentIcons" />
-    <!-- The drawn handlers (the native views samples derive from them). -->
+    <!-- The drawn handlers (the native views samples derive from them) and the Map drawn from OpenStreetMap tiles. -->
     <PackageReference Include="Platform.Maui.Impeller" />
+    <PackageReference Include="Platform.Maui.Impeller.Maps" />
   </ItemGroup>
 
   <ItemGroup>
