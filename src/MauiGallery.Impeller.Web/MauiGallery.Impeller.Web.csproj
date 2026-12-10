@@ -23,8 +23,11 @@
 
     <!-- Keep full exception messages in trimmed builds. -->
     <UseSystemResourceKeys>false</UseSystemResourceKeys>
-    <!-- Interpreted, not AOT-compiled, as the Impeller web gallery is published (shinyorg/mauiplatforms). -->
-    <RunAOTCompilation>false</RunAOTCompilation>
+    <!--
+      AOT-compiled on publish. Platform.Maui.Impeller.Web keeps HarfBuzzSharp.dll interpreted (.NET 11's Mono AOT
+      compiler crashes on it) and AOT-compiles everything else.
+    -->
+    <RunAOTCompilation>true</RunAOTCompilation>
     <!--
       IL2026: with no target platform at compile time, the XAML source generator emits the runtime OnPlatformExtension
       and OnIdiomExtension (src/MauiGallery.Impeller), and the app's pages use compiled bindings that the trimmer can't see.

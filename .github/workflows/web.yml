@@ -66,7 +66,7 @@ jobs:
             project: src/MauiGallery.Skia.Web
             workloads: wasm-tools
           # Drawn by Impeller, under impeller/. libimpeller.a, from the Platform.Maui.Impeller.Native.Web package, links
-          # into dotnet.native.wasm (wasm-tools); interpreted, not AOT-compiled (RunAOTCompilation=false in the project).
+          # into dotnet.native.wasm (wasm-tools); AOT-compiled.
           - name: Impeller
             project: src/MauiGallery.Impeller.Web
             workloads: wasm-tools
