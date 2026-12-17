@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <MauiWebVersion Condition="'$(MauiWebVersion)' == ''">0.8.1-beta</MauiWebVersion>
+    <MauiWebVersion Condition="'$(MauiWebVersion)' == ''">0.9.2-beta</MauiWebVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Web">
@@ -50,7 +50,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <MauiSkiaVersion Condition="'$(MauiSkiaVersion)' == ''">0.2.2-beta</MauiSkiaVersion>
+    <MauiSkiaVersion Condition="'$(MauiSkiaVersion)' == ''">0.3.4-beta</MauiSkiaVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Skia">
@@ -61,7 +61,6 @@
     <PackageVersion Include="Platform.Maui.Skia" Version="$(MauiSkiaVersion)" />
     <PackageVersion Include="Platform.Maui.Skia.Maps" Version="$(MauiSkiaVersion)" />
     <PackageVersion Include="Platform.Maui.Skia.Web" Version="$(MauiSkiaVersion)" />
-    <PackageVersion Include="Platform.Maui.Skia.Web.Essentials" Version="$(MauiSkiaVersion)" />
     <PackageVersion Include="Platform.Maui.Skia.MacOS" Version="$(MauiSkiaVersion)" />
     <PackageVersion Include="Platform.Maui.Skia.MacOS.Essentials" Version="$(MauiSkiaVersion)" />
     <!-- The device heads, src/MauiGallery.Skia.{iOS,Android,Windows,Linux}. iOS and Android keep .NET MAUI's own Essentials. -->
@@ -74,7 +73,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <MauiImpellerVersion Condition="'$(MauiImpellerVersion)' == ''">0.2.0-beta</MauiImpellerVersion>
+    <MauiImpellerVersion Condition="'$(MauiImpellerVersion)' == ''">0.3.4-beta</MauiImpellerVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Impeller">
@@ -86,7 +85,6 @@
     <PackageVersion Include="Platform.Maui.Impeller" Version="$(MauiImpellerVersion)" />
     <PackageVersion Include="Platform.Maui.Impeller.Maps" Version="$(MauiImpellerVersion)" />
     <PackageVersion Include="Platform.Maui.Impeller.Web" Version="$(MauiImpellerVersion)" />
-    <PackageVersion Include="Platform.Maui.Impeller.Web.Essentials" Version="$(MauiImpellerVersion)" />
     <PackageVersion Include="Platform.Maui.Impeller.MacOS" Version="$(MauiImpellerVersion)" />
     <PackageVersion Include="Platform.Maui.Impeller.MacOS.Essentials" Version="$(MauiImpellerVersion)" />
     <!-- The device heads, src/MauiGallery.Impeller.{iOS,Android,Windows,Linux}. iOS and Android keep .NET MAUI's own Essentials. -->

@@ -47,7 +47,7 @@ public static class MauiProgram
             .UsePlatformApisDeviceSamples()
             .UseMediaSamples();
 
-        // Preferences, Browser, Clipboard, AppInfo and DeviceInfo come from the head's Essentials (UseSkiaWebEssentials,
+        // Preferences, Browser, Clipboard, AppInfo and DeviceInfo come from the head's Essentials (UseWebEssentials,
         // UseSkiaMacOSEssentials), which .NET MAUI connects to the static facades when the app is built. So only the
         // messenger and the head's page notes are registered here; GalleryServices registers the rest.
         var catalog = new GalleryCatalog();
