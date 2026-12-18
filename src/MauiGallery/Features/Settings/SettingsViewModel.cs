@@ -10,6 +10,7 @@ namespace MauiGallery.Features.Settings;
 public sealed partial class SettingsViewModel : ObservableObject, IRecipient<ThemePreferenceChangedMessage>
 {
     private const string RepositoryUrl = "https://github.com/jfversluis/maui-gallery";
+    private const string MauiPlatformsUrl = "https://github.com/shinyorg/mauiplatforms";
 
     private readonly IThemeService _themeService;
     private readonly IBrowser _browser;
@@ -51,6 +52,25 @@ public sealed partial class SettingsViewModel : ObservableObject, IRecipient<The
     public string MauiVersion { get; }
 
     public string PlatformDescription { get; }
+
+    /// <summary>
+    /// The backend this build runs on when it isn't .NET MAUI's own: Platform.Maui.Web in the browser, or the Skia- or
+    /// Impeller-drawn heads. Null on the native platforms, where the button for it is hidden.
+    /// </summary>
+    public static string? MauiPlatformsBackend =>
+#if SKIA
+        "Platform.Maui.Skia";
+#elif IMPELLER
+        "Platform.Maui.Impeller";
+#elif WEB
+        "Platform.Maui.Web";
+#else
+        null;
+#endif
+
+    public static bool ShowMauiPlatforms => MauiPlatformsBackend is not null;
+
+    public static string MauiPlatformsButtonText => $"{MauiPlatformsBackend} on GitHub";
 
     public IReadOnlyList<LicenseNotice> Notices { get; } =
     [
@@ -104,6 +124,9 @@ public sealed partial class SettingsViewModel : ObservableObject, IRecipient<The
 
     [RelayCommand]
     private Task OpenRepositoryAsync() => OpenAsync(RepositoryUrl);
+
+    [RelayCommand]
+    private Task OpenMauiPlatformsAsync() => OpenAsync(MauiPlatformsUrl);
 
     [RelayCommand]
     private Task ReportIssueAsync() => OpenAsync($"{RepositoryUrl}/issues/new");
