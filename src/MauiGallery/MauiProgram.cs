@@ -7,6 +7,7 @@ using MauiGallery.Features.NativePower;
 using MauiGallery.Features.PlatformApis;
 using MauiGallery.Services;
 using Microsoft.Maui.Foldable;
+using Platform.Maui.Themes;
 #if BROWSER
 using Microsoft.Maui.Essentials.Web;
 using Microsoft.Maui.Platform.Web.Hosting;
@@ -36,6 +37,7 @@ public static class MauiProgram
             .UseMauiMaps()
 #endif
             .UseFluentIcons()
+            .UseMauiThemes()
             .UseFoldable()
             .ConfigureFonts(fonts =>
             {

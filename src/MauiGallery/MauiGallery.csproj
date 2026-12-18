@@ -188,6 +188,7 @@
     <PackageReference Include="Microsoft.Maui.Controls.Maps" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="IconFont.Maui.FluentIcons" />
+    <PackageReference Include="Platform.Maui.Themes" />
   </ItemGroup>
 
   <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'browser'">
