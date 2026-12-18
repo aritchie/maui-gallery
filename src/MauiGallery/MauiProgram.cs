@@ -11,6 +11,7 @@ using Platform.Maui.Themes;
 #if BROWSER
 using Microsoft.Maui.Essentials.Web;
 using Microsoft.Maui.Platform.Web.Hosting;
+using Platform.Maui.Themes.Web;
 #endif
 #if DEBUG && !BROWSER
 using Microsoft.Extensions.Logging;
@@ -37,7 +38,12 @@ public static class MauiProgram
             .UseMauiMaps()
 #endif
             .UseFluentIcons()
+#if BROWSER
+            // Platform.Maui.Themes, with the web backend's bridge: fields in the theme's frames.
+            .UseWebThemes()
+#else
             .UseMauiThemes()
+#endif
             .UseFoldable()
             .ConfigureFonts(fonts =>
             {

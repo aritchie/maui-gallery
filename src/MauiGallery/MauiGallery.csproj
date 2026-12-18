@@ -191,6 +191,11 @@
     <PackageReference Include="Platform.Maui.Themes" />
   </ItemGroup>
 
+  <!-- The browser head's themes bridge: text and picker fields in the theme's frames. -->
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'browser'">
+    <PackageReference Include="Platform.Maui.Themes.Web" />
+  </ItemGroup>
+
   <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'browser'">
     <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" />
   </ItemGroup>

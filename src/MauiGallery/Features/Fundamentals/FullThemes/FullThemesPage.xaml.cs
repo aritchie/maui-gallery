@@ -15,8 +15,10 @@ public sealed partial class FullThemesPage : SamplePage
         var names = MauiThemes.All.Select(theme => theme.Name).ToArray();
         ApplyTheme.ItemsSource = names;
         ClassesTheme.ItemsSource = names;
+        FieldsTheme.ItemsSource = names;
         ApplyTheme.SelectedIndex = IndexOf(MauiThemes.Material);
         ClassesTheme.SelectedIndex = IndexOf(MauiThemes.Fluent);
+        FieldsTheme.SelectedIndex = IndexOf(MauiThemes.Cupertino);
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
     }
@@ -43,6 +45,7 @@ public sealed partial class FullThemesPage : SamplePage
     {
         Show(ApplyStage, ApplyTheme, ApplyExample, ApplyThemeSubstitution);
         Show(ClassesStage, ClassesTheme, ClassesExample, ClassesThemeSubstitution);
+        Show(FieldsStage, FieldsTheme, FieldsExample, FieldsThemeSubstitution);
     }
 
     private static void Show(Border stage, Picker picker, ControlExample example, Substitution substitution)
